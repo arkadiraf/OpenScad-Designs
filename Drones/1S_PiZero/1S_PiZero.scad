@@ -152,11 +152,12 @@ rail_h    = 2;    // [1.5:0.5:4]
 
 /* [Landing gear] */
 // Two identical skids, front and rear: a beam across the frame under the ends of the centre plate,
-// an M2 boss with a heat-set insert at each end (screw from the frame top), a leg from each end.
+// an M2.5 boss with a heat-set insert at each end (screw from the frame top), a leg from each end.
 // On their own holes, so the gear swaps without touching the battery cover or the FC module.
 gear_t    = 2;    // [1.5:0.5:4] beam thickness
 gear_bar  = 4;    // [2:0.5:8] beam width (along x)
-gear_hole = [35, 18.5];  // M2 holes: near the front / rear end of the centre plate, outside the cover rails
+gear_hole = [35, 18.5];  // landing-gear holes: near the front / rear end of the centre plate, outside the cover rails
+gear_hole_d = 2.7;       // M2.5 clearance (2026-11-28: gear on M2.5 bolts; was 2.2 for M2)
 leg_r     = 2.2;  // [1.5:0.1:4]
 foot_x    = 42;   // [30:1:60]
 foot_y    = 34;   // [20:1:50]
@@ -197,6 +198,7 @@ gh_body  = [4.25, 4.25]; // [depth, height] of an SMxxB-GHS-TB header; width = (
 // stack each one clamps.
 ins_m2  = [3.6, 3.0, 3.2];   // M2 insert: outside diameter, length, hole to melt it into
 ins_m25 = [4.0, 4.0, 3.6];   // M2.5 insert, in the top of each Pi post
+ins_gear = ins_m25;          // landing-gear skid inserts (M2.5, 2026-11-28)
 motor_thread = 2.0;          // [1:0.5:4] usable thread depth in the motor base
 show_hardware = true;
 
@@ -474,7 +476,7 @@ module pcb_shape() difference() {
     for (m = motors) for (p = esc_pins(m)) translate(p) circle(d = 1.0, $fn = 12);
     for (i = [-1, 1], j = [-1, 1]) {
         translate([i * crad_hole[0], j * crad_hole[1]]) circle(d = 2.2, $fn = 16);     // cover + FC standoffs
-        translate([i * gear_hole[0], j * gear_hole[1]]) circle(d = 2.2, $fn = 16);     // landing-gear skids
+        translate([i * gear_hole[0], j * gear_hole[1]]) circle(d = gear_hole_d, $fn = 16);   // landing-gear skids, M2.5
     }
     for (c = connectors) if (c[2] == "PH") for (p = conn_pins(c)) translate(p) circle(d = ph_hole, $fn = 12);
 }
@@ -591,15 +593,15 @@ module gear_skid(i) difference() {
     union() {
         translate([i * gear_x - gear_bar / 2, -gear_y, -gear_t]) cube([gear_bar, 2 * gear_y, gear_t]);   // beam
         for (j = [-1, 1]) {
-            translate([i * gear_hole[0], j * gear_hole[1], -ins_m2[1] - 1.5])
-                cylinder(d = ins_m2[0] + 3, h = ins_m2[1] + 1.5 + eps);   // insert boss
+            translate([i * gear_hole[0], j * gear_hole[1], -ins_gear[1] - 1.5])
+                cylinder(d = ins_gear[0] + 3, h = ins_gear[1] + 1.5 + eps);   // insert boss
             rod(leg_top(i, j), leg_foot(i, j), leg_r);
             translate([i * foot_x, j * foot_y, z_foot]) cylinder(r1 = 3.5, r2 = 0.9 * leg_r, h = 3);
         }
     }
     translate([0, 0, 5]) cube([200, 200, 10], center = true);            // flush with the PCB underside
-    for (j = [-1, 1]) translate([i * gear_hole[0], j * gear_hole[1], -ins_m2[1] - 0.5])
-        cylinder(d = ins_m2[2], h = 5, $fn = 20);                       // M2 insert, pressed in from the top
+    for (j = [-1, 1]) translate([i * gear_hole[0], j * gear_hole[1], -ins_gear[1] - 0.5])
+        cylinder(d = ins_gear[2], h = ins_gear[1] + 2, $fn = 20);       // M2.5 insert, pressed in from the top
 }
 module gear() for (i = [-1, 1]) gear_skid(i);
 
@@ -717,7 +719,7 @@ cover_head = pcb_t + rail_h + 2;                  // top of the cover's screw bo
 // the FC screw is the shortest with >= 1.2 mm of thread, the cover screw gets the rest (0.2 mm gap).
 len_fc     = pick(kc_fc_t + 1.2, kc_fc_t + fc_sto / 2);                       // M2: FC into its standoff, from below
 len_cover  = pick(cover_head + 1.5, cover_head + fc_sto - (len_fc - kc_fc_t) - 0.2);  // M2: cover + PCB into the standoff
-len_gear   = pick(pcb_t + 1.5, pcb_t + ins_m2[1] - 0.3);                       // M2: from the frame top into a skid insert
+len_gear   = pick(pcb_t + 1.5, pcb_t + ins_gear[1] - 0.3);                     // M2.5: from the frame top into a skid insert
 len_pi     = pick(pi_t + 1.5, pi_t + ins_m25[1] - 0.3);                   // M2.5: Pi into its post insert
 len_cam    = pick(block_t + 1.5, block_t + ins_m2[1] - 0.3);              // M2: camera harness into cover
 len_motor  = pick(pcb_t + 1, pcb_t + motor_thread);                       // M2: from under the frame
@@ -740,8 +742,8 @@ cable_len = 60;   // mm, each connector's lead
 // [item, qty, g each, where]
 hardware_list = [
     [str("M2 x ", len_cover, " socket head screw, steel"), 4, screw_g(2, len_cover, 3.8, 2, STEEL), "battery cover + PCB, into the FC standoffs"],
-    [str("M2 x ", len_gear, " socket head screw, steel"), 4, screw_g(2, len_gear, 3.8, 2, STEEL), "landing-gear skids, from the frame top"],
-    ["M2 heat-set insert, brass", 4, insert_g(ins_m2, 2), "landing-gear skid bosses"],
+    [str("M2.5 x ", len_gear, " socket head screw, steel"), 4, screw_g(2.5, len_gear, 4.5, 2.5, STEEL), "landing-gear skids, from the frame top"],
+    ["M2.5 heat-set insert, brass", 4, insert_g(ins_gear, 2.5), "landing-gear skid bosses"],
     [str("M2.5 x ", len_pi, " socket head screw, steel"), 4, screw_g(2.5, len_pi, 4.5, 2.5, STEEL), "Pi Zero into the cover posts"],
     ["M2.5 heat-set insert, brass", 4, insert_g(ins_m25, 2.5), "cover posts"],
     [str("M2 x ", len_cam, " socket head screw, steel"), 2, screw_g(2, len_cam, 3.8, 2, STEEL), "camera harness to the cover"],
@@ -782,8 +784,8 @@ module hardware() {
             translate([0, 0, z_fc]) rotate([180, 0, 0]) screw(2, len_fc, 3.8, 2);
         }
         translate([i * gear_hole[0], j * gear_hole[1], 0]) {     // landing-gear skid: screw from the top into its insert
-            translate([0, 0, pcb_t]) screw(2, len_gear, 3.8, 2);
-            insert(ins_m2);
+            translate([0, 0, pcb_t]) screw(2.5, len_gear, 4.5, 2.5);
+            insert(ins_gear);
         }
         translate([i * pi_hole_x / 2, j * post_y, 0]) {
             translate([0, 0, z_pi_top]) screw(2.5, len_pi, 4.5, 2.5);
@@ -821,7 +823,7 @@ echo(str("  cell axis z ", z_bc, " (on the PCB), Pi board ", round(z_pi_bot * 10
          ", FC module ", z_fc, "..", z_fct, ", Flow deck sensor ", z_sensor, ", feet at z ", round(z_foot * 10) / 10,
          ", overall height ", round((z_pi_top + 3 - z_foot) * 10) / 10, " mm; camera at ", cam_tilt, " deg"));
 echo(str("  hardware: M2 x ", len_cover, " cover, M2.5 x ", len_pi, " Pi, M2 x ", len_cam, " camera, M2 x ",
-         len_motor, " motors, M2 x ", len_gear, " landing gear; FC module on the cover screws: M2 x ", fc_sto,
+         len_motor, " motors, M2.5 x ", len_gear, " landing gear; FC module on the cover screws: M2 x ", fc_sto,
          " standoffs + M2 x ", len_fc, " from below; weights in 1S_PiZero_BOM.md"));
 if (echo_bom) for (h = hardware_list) echo(str("BOM|", h[0], "|", h[1], "|", h[2], "|", h[3]));
 // With the optional prop guard, the motor screws get longer: listed as the difference.

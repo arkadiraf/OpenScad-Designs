@@ -77,10 +77,10 @@ def near(x, y, r=0.6):
     hs = [h for h in holes if math.hypot(h[0] - x, h[1] - y) < r]
     return hs[0] if hs else None
 
-print('Shared M2 holes: battery cover + FC module standoffs; landing gear on its own four')
+print('Shared M2 holes: battery cover + FC module standoffs; landing gear on its own four (M2.5)')
 m2 = [h for h in holes if 2.0 < h[2] < 2.4 and abs(abs(h[0]) - 24) < 0.5 and abs(abs(h[1]) - 17.5) < 0.5]
 check('cover / FC holes in the frame', len(m2), 4, 0)
-lg = [h for h in holes if 2.0 < h[2] < 2.4 and abs(abs(h[0]) - 35) < 0.5 and abs(abs(h[1]) - 18.5) < 0.5]
+lg = [h for h in holes if 2.5 < h[2] < 2.9 and abs(abs(h[0]) - 35) < 0.5 and abs(abs(h[1]) - 18.5) < 0.5]   # M2.5 (2.7)
 check('landing-gear holes in the frame (own, near the plate ends)', len(lg), 4, 0)
 check('no separate FC holes left (30.5 mm square)', len([h for h in holes if abs(abs(h[0]) - 15.25) < 0.5
                                                          and abs(abs(h[1]) - 15.25) < 0.5]), 0, 0)
