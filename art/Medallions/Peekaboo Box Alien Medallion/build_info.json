@@ -1,0 +1,48 @@
+{
+  "name": "Peekaboo Box Alien Medallion",
+  "size": [
+    75.0,
+    67.8
+  ],
+  "thickness": 3.0,
+  "core": 1.8,
+  "colours": [
+    [
+      "Black",
+      "#000000"
+    ],
+    [
+      "Orange",
+      "#FF6A13"
+    ],
+    [
+      "Silver",
+      "#A6A9AA"
+    ],
+    [
+      "Cocoa Brown",
+      "#6F5034"
+    ],
+    [
+      "Blue",
+      "#0A2989"
+    ],
+    [
+      "Sunflower Yellow",
+      "#FEC600"
+    ],
+    [
+      "Jade White",
+      "#FFFFFF"
+    ]
+  ],
+  "holes": [
+    [
+      6.8,
+      5.7
+    ]
+  ],
+  "printer": "H2C",
+  "print_time": "45m 16s",
+  "filament_g": 8.0
+}

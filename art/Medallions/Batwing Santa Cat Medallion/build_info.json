@@ -1,0 +1,56 @@
+{
+  "name": "Batwing Santa Cat Medallion",
+  "size": [
+    62.8,
+    75.0
+  ],
+  "thickness": 3.0,
+  "core": 1.8,
+  "colours": [
+    [
+      "Black",
+      "#000000"
+    ],
+    [
+      "Beige",
+      "#F7E6DE"
+    ],
+    [
+      "Pumpkin Orange",
+      "#FF9016"
+    ],
+    [
+      "Orange",
+      "#FF6A13"
+    ],
+    [
+      "Cobalt Blue",
+      "#0056B8"
+    ],
+    [
+      "Sunflower Yellow",
+      "#FEC600"
+    ],
+    [
+      "Bambu Green",
+      "#00AE42"
+    ],
+    [
+      "Red",
+      "#C12E1F"
+    ],
+    [
+      "Jade White",
+      "#FFFFFF"
+    ]
+  ],
+  "holes": [
+    [
+      4.5,
+      4.5
+    ]
+  ],
+  "printer": "H2C",
+  "print_time": "1h 1m 10s",
+  "filament_g": 11.0
+}
