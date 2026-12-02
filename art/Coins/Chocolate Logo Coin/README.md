@@ -27,8 +27,7 @@ The images are renders, not photos.
   pieces (10 disc segments on each side).
 - The 9.9 % "past 60°" in the check is surfaces that rest on the black logo: the face logo's
   underside on its pocket floor, and the coin's pocket ceiling over the back logo. Neither is a
-  real overhang. Nothing else overhangs: the beads are low domes
-  standing on the field.
+  real overhang. Nothing else overhangs: the beads are low domes standing on the field.
 - About 2 g at typical infill (6 g solid). Not yet sliced with Bambu Studio: the build ran where
   Bambu Studio is not installed, so check the slice preview before printing.
 - The emblem in the first disc is about 5 mm tall. `Logo_trace.py` thickens its strokes by 0.1 mm
@@ -57,7 +56,7 @@ python tools/build_design.py "art/Coins/Chocolate Logo Coin/Chocolate_Logo_Coin.
 
 ## The logo
 
-`Logo.svg` uses the same artwork as the Rooted Tree Deck Holder's logo. It is built from the supplied artwork by
+`Logo.svg` is built from the same supplied artwork as the Rooted Tree Deck Holder's logo, by
 `Logo_trace.py` (needs potrace), at the coin's 30 mm:
 
 ```bash
