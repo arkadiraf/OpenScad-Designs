@@ -9,6 +9,8 @@ The logo is three discs (the white parts of the artwork); they print in black on
   full logo, and thickened so its strokes survive a 0.4 mm nozzle at plaque size.
 
 usage:  python Logo_trace.py Logo_source.png Emblem_source.png Logo.svg [--plaque-w 30]
+        python Logo_trace.py Logo_source.png Emblem_source.png Logo_Disc.svg --first-disc --plaque-w 26 --grow 0.05
+--first-disc writes disc 1 alone (the emblem disc); --plaque-w is then the disc's diameter.
 Needs Pillow, numpy and the potrace command.
 """
 import argparse, os, subprocess, tempfile
@@ -27,12 +29,13 @@ def main():
     ap.add_argument('logo'); ap.add_argument('emblem'); ap.add_argument('out')
     ap.add_argument('--plaque-w', type=float, default=30, help='printed logo width, mm')
     ap.add_argument('--grow', type=float, default=0.1, help='emblem stroke growth per side, mm')
+    ap.add_argument('--first-disc', action='store_true', help='only disc 1 (the emblem); --plaque-w is its diameter')
     a = ap.parse_args()
 
-    x0, x1 = CX[0] - R - 4, CX[2] + R + 4
+    x0, x1 = CX[0] - R - 4, (CX[0] if a.first_disc else CX[2]) + R + 4
     y0, y1 = CY - R - 4, CY + R + 4
     W, H = (x1 - x0) * K, (y1 - y0) * K
-    mm_per_px = a.plaque_w / ((x1 - x0) * K)
+    mm_per_px = a.plaque_w / ((2 * R if a.first_disc else x1 - x0) * K)
 
     src = Image.open(a.logo).convert('L')
     big = np.array(src.crop((x0, y0, x1, y1)).resize((W, H), Image.LANCZOS)) > 128
@@ -42,7 +45,7 @@ def main():
         return (xx - (CX[i] - x0) * K) ** 2 + (yy - (CY - y0) * K) ** 2 < (R * K) ** 2
 
     ink = np.zeros((H, W), bool)
-    for i in (1, 2):
+    for i in (() if a.first_disc else (1, 2)):
         ink |= big & disc(i)
 
     # disc 1: circle minus the emblem
