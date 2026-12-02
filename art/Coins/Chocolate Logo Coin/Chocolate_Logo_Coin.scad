@@ -25,8 +25,11 @@ bead_d = 0.9;           // bead diameter, mm
 bead_h = 0.4;           // how far a bead stands above the field, mm
 
 /* [Logo] */
-logo_file = "Logo.svg"; // the logo (SVG or DXF), next to this file
-logo_w = 30;            // logo width, mm
+logo_style = "full";    // [full, disc] full: the three-disc logo; disc: the first disc (the emblem) alone, larger
+logo_file = "Logo.svg"; // the full logo (SVG or DXF), next to this file
+logo_w = 30;            // full logo width, mm
+disc_file = "Logo_Disc.svg";  // the first disc alone (Logo_trace.py --first-disc)
+disc_d = 26;            // its diameter, mm (Logo_Disc.svg was thickened for 26)
 logo_proud = 0.5;       // how far the logo stands above the field, mm
 logo_inlay = 0.6;       // how deep it is inlaid, mm
 back_logo = true;       // the logo on the back too: a flush inlay, mirrored
@@ -40,13 +43,15 @@ show = "both";          // [both, pair, face, back] what the assembly preview sh
 coin_color = "#B39B84"; // preview colour of the coin (Iridium Gold Metallic); the print colour is set in the build
 
 /* [Hidden] */
+lfile = logo_style == "disc" ? disc_file : logo_file;
+lw = logo_style == "disc" ? disc_d : logo_w;
 R = coin_d / 2;
 field_z = coin_t - rim_h;                   // top of the field
 field_r = R - rim_w;                        // field radius (foot of the rim's inner slope)
 bead_r = field_r - 0.4 - bead_d / 2;        // radius of the bead ring
 $fn = 160;
 
-assert(logo_w / 2 + 0.6 < bead_r - bead_d / 2 || beads == 0, "the logo runs into the bead ring");
+assert(lw / 2 + 0.6 < bead_r - bead_d / 2 || beads == 0, "the logo runs into the bead ring");
 assert(field_z + logo_proud < coin_t - 0.2, "the logo must stay below the rim");
 
 // ---------------------------------------------------------------- the coin
@@ -69,29 +74,33 @@ module bead_ring() {
         translate([bead_r, 0, field_z - 0.01]) scale([1, 1, bead_h / (bead_d / 2)])
             difference() { sphere(d = bead_d, $fn = 20); translate([0, 0, -bead_d]) cube(2 * bead_d, center = true); }
 }
-module logo_2d() { rotate(logo_angle) translate([0, logo_y]) resize([logo_w, 0], auto = [true, true]) import(logo_file, center = true); }
+module logo_shape() { translate([0, logo_y]) resize([lw, 0], auto = [true, true]) import(lfile, center = true); }
+module logo_2d() { rotate(logo_angle) logo_shape(); }
+// the back: mirrored across the logo's own vertical axis, then turned the same way as the face,
+// so both logos lie at the same angle and the back reads right when the coin is turned over
+module back_logo_2d() { rotate(logo_angle) mirror([1, 0]) logo_shape(); }
 module logo_solid() {
     translate([0, 0, field_z - logo_inlay]) linear_extrude(logo_inlay + logo_proud) logo_2d();
-    // mirrored: seen from below (the coin turned over about its y axis) it reads the right way
-    if (back_logo) linear_extrude(back_inlay) mirror([1, 0]) logo_2d();
+    if (back_logo) linear_extrude(back_inlay) back_logo_2d();
 }
 module coin() {
     difference() {
         union() { difference() { body(); reeding(); } bead_ring(); }
         logo_solid();
-        if (back_logo) translate([0, 0, -1]) linear_extrude(back_inlay + 1) mirror([1, 0]) logo_2d();   // through the bed face
+        if (back_logo) translate([0, 0, -1]) linear_extrude(back_inlay + 1) back_logo_2d();   // through the bed face
     }
 }
 
 echo(str("Chocolate coin: ", coin_d, " mm x ", coin_t, " mm; field ", 2 * field_r, " mm across, ", rim_h,
-         " mm below the rim; logo ", logo_w, " mm wide, ", logo_proud, " mm proud (", coin_t - field_z - logo_proud,
+         " mm below the rim; logo (", logo_style, ") ", lw, " mm wide, ", logo_proud, " mm proud (", coin_t - field_z - logo_proud,
          " mm below the rim); ", reeds, " edge ridges, ", beads, " beads",
          back_logo ? str("; back logo flush, ", back_inlay, " mm deep") : ""));
 
 // ---------------------------------------------------------------- parts
 module coin_colored() { color(coin_color) coin(); color("#111111") logo_solid(); }
 // turned over about its y axis, lying back up
-module turned() { translate([0, 0, coin_t]) rotate([0, 180, 0]) children(); }
+// turned over about the logo's own vertical axis (as you would turn it to read the back)
+module turned() { rotate(logo_angle) translate([0, 0, coin_t]) rotate([0, 180, 0]) rotate(-logo_angle) children(); }
 if (part == "assembly") {
     if (show == "face") coin_colored();
     else if (show == "back") turned() coin_colored();

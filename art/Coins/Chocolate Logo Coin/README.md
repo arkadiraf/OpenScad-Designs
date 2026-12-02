@@ -18,6 +18,17 @@ Face (left) and back (right) from above, rendered in yellow for a gold look (`sh
 
 The images are renders, not photos.
 
+## Variant: the emblem disc alone
+
+The same coin with only the logo's first disc, the emblem, on both sides. It is 26 mm across, so the
+emblem is about 13 mm tall and its detail prints far better than in the full logo. Set
+`logo_style = "disc"`. It is its own package, `Chocolate_Logo_Coin_Disc.3mf`, with the same
+colours.
+
+<img src="Chocolate_Logo_Coin_Disc.png" width="600" alt="The emblem-disc variant: face (left) and back (right)">
+
+<img src="Chocolate_Logo_Coin_Disc_Sides.png" width="600" alt="The emblem-disc variant from above, face and back, in yellow">
+
 ## Printing
 
 - Prints flat, face up, no supports. Bambu Lab H2C project, 0.20 mm Standard, 35 % infill.
@@ -31,7 +42,8 @@ The images are renders, not photos.
 - On the face the logo is 30 mm wide, inlaid 0.6 mm into the field and standing 0.5 mm proud of
   it, still 0.3 mm below the rim, so the rim takes the knocks.
 - The back lies on the bed, so its logo is a flush inlay 0.6 mm deep and prints as the first
-  layers. It is mirrored in the model, so it reads the right way when you turn the coin over.
+  layers. It lies at the same angle as the face logo, mirrored across its own vertical axis,
+  so it reads the right way when you turn the coin over side to side.
 - Mesh check: 0 open / non-manifold edges on both parts. The coin is one shell; the logo is 20
   pieces (10 disc segments on each side).
 - The 9.9 % "past 60°" in the check is surfaces that rest on the black logo: the face logo's
@@ -51,6 +63,7 @@ The images are renders, not photos.
 | `reeds`, `reed_depth` | The milled edge (0 ridges for a plain edge) |
 | `beads`, `bead_d`, `bead_h` | The bead ring (0 for none) |
 | `logo_w`, `logo_proud`, `logo_inlay`, `logo_y`, `logo_angle` | Logo size, relief and placement (45° reads level in the gallery's isometric view) |
+| `logo_style`, `disc_d` | `full` (the three-disc logo) or `disc` (the emblem disc alone, `disc_d` across) |
 | `back_logo`, `back_inlay` | The logo on the back (flush) |
 | `part` | `assembly` to look at; `coin` and `logo` are the two colour parts |
 | `show`, `coin_color` | What the assembly shows: `both` (face and back side by side, isometric), `pair` (side by side, from above), `face` or `back`; the coin's preview colour |
@@ -61,6 +74,9 @@ Any change needs the parts exported again:
 python tools/build_design.py "art/Coins/Chocolate Logo Coin/Chocolate_Logo_Coin.scad" \
     --name "Chocolate Logo Coin" --out "art/Coins/Chocolate Logo Coin" \
     --part coin=#B39B84 --part logo=#000000 --exact-colors
+python tools/build_design.py "art/Coins/Chocolate Logo Coin/Chocolate_Logo_Coin.scad" \
+    --name "Chocolate Logo Coin Disc" --out "art/Coins/Chocolate Logo Coin" \
+    --define 'logo_style="disc"' --part coin=#B39B84 --part logo=#000000 --exact-colors
 ```
 
 `--exact-colors` keeps the gold as given instead of snapping it to the nearest PLA Basic colour.
@@ -74,5 +90,12 @@ python tools/build_design.py "art/Coins/Chocolate Logo Coin/Chocolate_Logo_Coin.
 python Logo_trace.py Logo_source.png Emblem_source.png Logo.svg --plaque-w 30
 ```
 
-If you change `logo_w`, re-run the script with the same `--plaque-w`, so the emblem's thickening
+The emblem disc alone, for the variant, at its 26 mm (strokes grown 0.05 mm a side, since the
+emblem is bigger there):
+
+```bash
+python Logo_trace.py Logo_source.png Emblem_source.png Logo_Disc.svg --first-disc --plaque-w 26 --grow 0.05
+```
+
+If you change `logo_w` or `disc_d`, re-run the script with the same `--plaque-w`, so the emblem's thickening
 matches the printed size.
