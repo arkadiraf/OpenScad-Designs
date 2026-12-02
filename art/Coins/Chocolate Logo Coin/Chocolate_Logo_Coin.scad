@@ -69,17 +69,20 @@ module bead_ring() {
         translate([bead_r, 0, field_z - 0.01]) scale([1, 1, bead_h / (bead_d / 2)])
             difference() { sphere(d = bead_d, $fn = 20); translate([0, 0, -bead_d]) cube(2 * bead_d, center = true); }
 }
-module logo_2d() { rotate(logo_angle) translate([0, logo_y]) resize([logo_w, 0], auto = [true, true]) import(logo_file, center = true); }
+module logo_shape() { translate([0, logo_y]) resize([logo_w, 0], auto = [true, true]) import(logo_file, center = true); }
+module logo_2d() { rotate(logo_angle) logo_shape(); }
+// the back: mirrored across the logo's own vertical axis, then turned the same way as the face,
+// so both logos lie at the same angle and the back reads right when the coin is turned over
+module back_logo_2d() { rotate(logo_angle) mirror([1, 0]) logo_shape(); }
 module logo_solid() {
     translate([0, 0, field_z - logo_inlay]) linear_extrude(logo_inlay + logo_proud) logo_2d();
-    // mirrored: seen from below (the coin turned over about its y axis) it reads the right way
-    if (back_logo) linear_extrude(back_inlay) mirror([1, 0]) logo_2d();
+    if (back_logo) linear_extrude(back_inlay) back_logo_2d();
 }
 module coin() {
     difference() {
         union() { difference() { body(); reeding(); } bead_ring(); }
         logo_solid();
-        if (back_logo) translate([0, 0, -1]) linear_extrude(back_inlay + 1) mirror([1, 0]) logo_2d();   // through the bed face
+        if (back_logo) translate([0, 0, -1]) linear_extrude(back_inlay + 1) back_logo_2d();   // through the bed face
     }
 }
 
@@ -91,7 +94,8 @@ echo(str("Chocolate coin: ", coin_d, " mm x ", coin_t, " mm; field ", 2 * field_
 // ---------------------------------------------------------------- parts
 module coin_colored() { color(coin_color) coin(); color("#111111") logo_solid(); }
 // turned over about its y axis, lying back up
-module turned() { translate([0, 0, coin_t]) rotate([0, 180, 0]) children(); }
+// turned over about the logo's own vertical axis (as you would turn it to read the back)
+module turned() { rotate(logo_angle) translate([0, 0, coin_t]) rotate([0, 180, 0]) rotate(-logo_angle) children(); }
 if (part == "assembly") {
     if (show == "face") coin_colored();
     else if (show == "back") turned() coin_colored();

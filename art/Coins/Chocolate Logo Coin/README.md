@@ -31,7 +31,8 @@ The images are renders, not photos.
 - On the face the logo is 30 mm wide, inlaid 0.6 mm into the field and standing 0.5 mm proud of
   it, still 0.3 mm below the rim, so the rim takes the knocks.
 - The back lies on the bed, so its logo is a flush inlay 0.6 mm deep and prints as the first
-  layers. It is mirrored in the model, so it reads the right way when you turn the coin over.
+  layers. It lies at the same angle as the face logo, mirrored across its own vertical axis,
+  so it reads the right way when you turn the coin over side to side.
 - Mesh check: 0 open / non-manifold edges on both parts. The coin is one shell; the logo is 20
   pieces (10 disc segments on each side).
 - The 9.9 % "past 60°" in the check is surfaces that rest on the black logo: the face logo's
