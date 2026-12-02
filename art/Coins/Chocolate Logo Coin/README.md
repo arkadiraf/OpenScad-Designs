@@ -7,6 +7,11 @@ same logo inlaid flush.
 
 <img src="Chocolate_Logo_Coin.png" width="600" alt="The face (left) and the back (right)">
 
+<img src="Chocolate_Logo_Coin_Sides.png" width="600" alt="Face (left) and back (right), from above, in yellow">
+
+Face (left) and back (right) from above, rendered in yellow for a gold look (`show = "pair"`,
+`coin_color = "#E8B90E"`; a preview colour only, the print stays Iridium Gold).
+
 | Face | Back |
 |---|---|
 | <img src="Chocolate_Logo_Coin_Top.png" width="260"> | <img src="Chocolate_Logo_Coin_Back.png" width="260"> |
@@ -48,7 +53,7 @@ The images are renders, not photos.
 | `logo_w`, `logo_proud`, `logo_inlay`, `logo_y`, `logo_angle` | Logo size, relief and placement (45° reads level in the gallery's isometric view) |
 | `back_logo`, `back_inlay` | The logo on the back (flush) |
 | `part` | `assembly` to look at; `coin` and `logo` are the two colour parts |
-| `show` | What the assembly shows: `both` (face and back side by side), `face` or `back` |
+| `show`, `coin_color` | What the assembly shows: `both` (face and back side by side, isometric), `pair` (side by side, from above), `face` or `back`; the coin's preview colour |
 
 Any change needs the parts exported again:
 

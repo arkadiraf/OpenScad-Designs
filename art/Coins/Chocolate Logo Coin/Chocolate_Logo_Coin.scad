@@ -36,7 +36,8 @@ logo_angle = 45;        // turn of the logo on the face, deg (45 reads level in 
 
 /* [Output] */
 part = "assembly";      // [assembly, coin, logo, none]
-show = "both";          // [both, face, back] what the assembly preview shows (both: face and back side by side)
+show = "both";          // [both, pair, face, back] what the assembly preview shows (both: face and back side by side for the isometric view; pair: side by side along x, for a view from above)
+coin_color = "#B39B84"; // preview colour of the coin (Iridium Gold Metallic); the print colour is set in the build
 
 /* [Hidden] */
 R = coin_d / 2;
@@ -88,12 +89,16 @@ echo(str("Chocolate coin: ", coin_d, " mm x ", coin_t, " mm; field ", 2 * field_
          back_logo ? str("; back logo flush, ", back_inlay, " mm deep") : ""));
 
 // ---------------------------------------------------------------- parts
-module coin_colored() { color("#B39B84") coin(); color("#111111") logo_solid(); }
+module coin_colored() { color(coin_color) coin(); color("#111111") logo_solid(); }
 // turned over about its y axis, lying back up
 module turned() { translate([0, 0, coin_t]) rotate([0, 180, 0]) children(); }
 if (part == "assembly") {
     if (show == "face") coin_colored();
     else if (show == "back") turned() coin_colored();
+    else if (show == "pair") {   // face left, back right, both read from above
+        translate([-0.6 * coin_d, 0, 0]) coin_colored();
+        translate([0.6 * coin_d, 0, 0]) turned() coin_colored();
+    }
     else {   // face and back side by side, along x + y so they sit level in the isometric view
         translate([-0.4 * coin_d, -0.4 * coin_d, 0]) coin_colored();
         translate([0.4 * coin_d, 0.4 * coin_d, 0]) turned() coin_colored();
