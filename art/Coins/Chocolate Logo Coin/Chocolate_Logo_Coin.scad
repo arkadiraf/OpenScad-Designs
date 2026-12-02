@@ -4,8 +4,8 @@
 // small beads inside it, a fine milled edge and a flat field carrying the faculty's three-disc logo
 // in black. The back carries the logo too, flush, mirrored so it reads right when the coin is turned.
 //
-// Prints flat, face up, no supports. Two colour parts: the coin (milk chocolate) and the logo
-// (black). On the face the logo is inlaid into the field and stands a little proud of it, below the
+// Prints flat, face up, no supports. Two colour parts: the coin (Bambu PLA Metal, Iridium Gold
+// Metallic #B39B84) and the logo (black). On the face the logo is inlaid into the field and stands a little proud of it, below the
 // rim, so the rim takes the knocks; the back lies on the bed, so its logo is a flush inlay. Logo.svg is built from the supplied artwork by Logo_trace.py
 // (thickened for a 30 mm logo; re-run it with the new width if logo_w changes).
 
@@ -88,7 +88,7 @@ echo(str("Chocolate coin: ", coin_d, " mm x ", coin_t, " mm; field ", 2 * field_
          back_logo ? str("; back logo flush, ", back_inlay, " mm deep") : ""));
 
 // ---------------------------------------------------------------- parts
-module coin_colored() { color("#9D432C") coin(); color("#111111") logo_solid(); }
+module coin_colored() { color("#B39B84") coin(); color("#111111") logo_solid(); }
 // turned over about its y axis, lying back up
 module turned() { translate([0, 0, coin_t]) rotate([0, 180, 0]) children(); }
 if (part == "assembly") {

@@ -17,7 +17,7 @@ usage:
   python build_design.py design.scad --name "Braided Tree Vase Holder" \
       --part bark=#6F5034 --part leaves=#3F8E43 \
       [--out DIR] [--check-args "--bore-r 41 --floor-h 9"] [--keep-exports] \
-      [--printer H2C|H2D|X1C|...|none] [--infill 35] [--define orbit_w=1.0 ...]
+      [--printer H2C|H2D|X1C|...|none] [--infill 35] [--exact-colors] [--define orbit_w=1.0 ...]
 
 --define builds a variant of a design from the same source: each NAME=VALUE is passed to every
 export and to the render as -D NAME=VALUE (write strings with their quotes, e.g. part="x"), and the
@@ -63,6 +63,9 @@ def main():
     ap.add_argument('--printer', default=DEFAULT_PRINTER,
                     help=f'Bambu printer for the project (default {DEFAULT_PRINTER}); "none" keeps a plain 3MF')
     ap.add_argument('--infill', type=float, default=DEFAULT_INFILL, help=f'sparse infill %% (default {DEFAULT_INFILL})')
+    ap.add_argument('--exact-colors', action='store_true',
+                    help='keep the --part colours as given (e.g. a PLA Metal or Silk colour) instead of snapping them '
+                         'to the nearest PLA Basic colour; the filament preset stays PLA Basic')
     ap.add_argument('--define', action='append', default=[], metavar='NAME=VALUE',
                     help='build a variant: passed as -D NAME=VALUE to every export and the render; repeatable')
     a = ap.parse_args()
@@ -99,7 +102,7 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     print(f'[3/4] merged      {out_3mf}')
     if a.printer.lower() != 'none':
-        for line in convert(out_3mf, printer_id=a.printer, infill=a.infill):
+        for line in convert(out_3mf, printer_id=a.printer, infill=a.infill, exact=a.exact_colors):
             print('      ' + line)
 
     png = os.path.join(out, stem + '.png')

@@ -16,9 +16,13 @@ The images are renders, not photos.
 ## Printing
 
 - Prints flat, face up, no supports. Bambu Lab H2C project, 0.20 mm Standard, 35 % infill.
-- Two parts, each on its own filament: **Coin** Brown `#9D432C` (milk chocolate) and **Logo**
-  Black `#000000`. Black on Cocoa Brown `#6F5034` (dark chocolate) would barely show; for a
-  foil-wrapped look, swap filament 1 to Gold `#E4BD68` in Bambu Studio.
+- Two parts, each on its own filament: **Coin** in Bambu Lab **PLA Metal, Iridium Gold
+  Metallic** (`#B39B84`), like a foil-wrapped chocolate coin, and **Logo** in PLA Basic Black
+  `#000000`.
+- The project keeps the exact gold colour on filament 1, but its preset is PLA Basic: the build
+  tools only write PLA Basic presets. In Bambu Studio, set filament 1 to *Bambu PLA Metal* (or let
+  the AMS sync it from the Iridium Gold spool) before slicing.
+- The renders show the flat base colour; the metallic sheen only appears on the print.
 - On the face the logo is 30 mm wide, inlaid 0.6 mm into the field and standing 0.5 mm proud of
   it, still 0.3 mm below the rim, so the rim takes the knocks.
 - The back lies on the bed, so its logo is a flush inlay 0.6 mm deep and prints as the first
@@ -51,8 +55,10 @@ Any change needs the parts exported again:
 ```bash
 python tools/build_design.py "art/Coins/Chocolate Logo Coin/Chocolate_Logo_Coin.scad" \
     --name "Chocolate Logo Coin" --out "art/Coins/Chocolate Logo Coin" \
-    --part coin=#9D432C --part logo=#000000
+    --part coin=#B39B84 --part logo=#000000 --exact-colors
 ```
+
+`--exact-colors` keeps the gold as given instead of snapping it to the nearest PLA Basic colour.
 
 ## The logo
 
