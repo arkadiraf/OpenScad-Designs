@@ -1,38 +1,42 @@
 // Chocolate Logo Coin
 // ---------------------------------------------------------------------------------------------
-// A round coin made to look like a chocolate coin: a raised, bevelled rim, a ring of small beads
-// inside it, a fine milled edge and a flat field carrying the faculty's three-disc logo in black.
+// A round, two-sided coin made to look like a chocolate coin: a raised, bevelled rim, a ring of
+// small beads inside it, a fine milled edge and a flat field carrying the faculty's three-disc logo
+// in black. The back carries the logo too, flush, mirrored so it reads right when the coin is turned.
 //
 // Prints flat, face up, no supports. Two colour parts: the coin (milk chocolate) and the logo
-// (black). The logo is inlaid into the field and stands a little proud of it, but stays below the
-// rim, so the rim takes the knocks. Logo.svg is built from the supplied artwork by Logo_trace.py
-// (thickened for a 37 mm logo; re-run it with the new width if logo_w changes).
+// (black). On the face the logo is inlaid into the field and stands a little proud of it, below the
+// rim, so the rim takes the knocks; the back lies on the bed, so its logo is a flush inlay. Logo.svg is built from the supplied artwork by Logo_trace.py
+// (thickened for a 30 mm logo; re-run it with the new width if logo_w changes).
 
 /* [Coin] */
-coin_d = 50;            // diameter, mm
-coin_t = 5;             // thickness at the rim, mm
-rim_w = 3.2;            // rim width, mm
-rim_h = 0.9;            // how far the rim stands above the field, mm
-rim_bevel = 0.9;        // 45 deg bevel on the rim's outer top edge, mm
+coin_d = 40;            // diameter, mm
+coin_t = 4.5;           // thickness at the rim, mm
+rim_w = 2.6;            // rim width, mm
+rim_h = 0.8;            // how far the rim stands above the field, mm
+rim_bevel = 0.8;        // 45 deg bevel on the rim's outer top edge, mm
 foot_chamfer = 0.4;     // chamfer on the bottom edge (against elephant's foot), mm
 
 /* [Decoration] */
-reeds = 150;            // ridges round the milled edge (0 for a plain edge)
+reeds = 120;            // ridges round the milled edge (0 for a plain edge)
 reed_depth = 0.3;       // ridge depth, mm
-beads = 64;             // beads in the ring inside the rim (0 for none)
-bead_d = 1.1;           // bead diameter, mm
-bead_h = 0.45;          // how far a bead stands above the field, mm
+beads = 52;             // beads in the ring inside the rim (0 for none)
+bead_d = 0.9;           // bead diameter, mm
+bead_h = 0.4;           // how far a bead stands above the field, mm
 
 /* [Logo] */
 logo_file = "Logo.svg"; // the logo (SVG or DXF), next to this file
-logo_w = 37;            // logo width, mm
+logo_w = 30;            // logo width, mm
 logo_proud = 0.5;       // how far the logo stands above the field, mm
 logo_inlay = 0.6;       // how deep it is inlaid, mm
+back_logo = true;       // the logo on the back too: a flush inlay, mirrored
+back_inlay = 0.6;       // how deep the back logo is inlaid, mm (it prints as the first layers)
 logo_y = 0;             // shift of the logo up / down the face, mm
 logo_angle = 45;        // turn of the logo on the face, deg (45 reads level in the isometric gallery view)
 
 /* [Output] */
 part = "assembly";      // [assembly, coin, logo, none]
+show = "both";          // [both, face, back] what the assembly preview shows (both: face and back side by side)
 
 /* [Hidden] */
 R = coin_d / 2;
@@ -67,22 +71,33 @@ module bead_ring() {
 module logo_2d() { rotate(logo_angle) translate([0, logo_y]) resize([logo_w, 0], auto = [true, true]) import(logo_file, center = true); }
 module logo_solid() {
     translate([0, 0, field_z - logo_inlay]) linear_extrude(logo_inlay + logo_proud) logo_2d();
+    // mirrored: seen from below (the coin turned over about its y axis) it reads the right way
+    if (back_logo) linear_extrude(back_inlay) mirror([1, 0]) logo_2d();
 }
 module coin() {
     difference() {
         union() { difference() { body(); reeding(); } bead_ring(); }
         logo_solid();
+        if (back_logo) translate([0, 0, -1]) linear_extrude(back_inlay + 1) mirror([1, 0]) logo_2d();   // through the bed face
     }
 }
 
 echo(str("Chocolate coin: ", coin_d, " mm x ", coin_t, " mm; field ", 2 * field_r, " mm across, ", rim_h,
          " mm below the rim; logo ", logo_w, " mm wide, ", logo_proud, " mm proud (", coin_t - field_z - logo_proud,
-         " mm below the rim); ", reeds, " edge ridges, ", beads, " beads"));
+         " mm below the rim); ", reeds, " edge ridges, ", beads, " beads",
+         back_logo ? str("; back logo flush, ", back_inlay, " mm deep") : ""));
 
 // ---------------------------------------------------------------- parts
+module coin_colored() { color("#9D432C") coin(); color("#111111") logo_solid(); }
+// turned over about its y axis, lying back up
+module turned() { translate([0, 0, coin_t]) rotate([0, 180, 0]) children(); }
 if (part == "assembly") {
-    color("#9D432C") coin();
-    color("#111111") logo_solid();
+    if (show == "face") coin_colored();
+    else if (show == "back") turned() coin_colored();
+    else {   // face and back side by side, along x + y so they sit level in the isometric view
+        translate([-0.4 * coin_d, -0.4 * coin_d, 0]) coin_colored();
+        translate([0.4 * coin_d, 0.4 * coin_d, 0]) turned() coin_colored();
+    }
 } else if (part == "coin") {
     coin();
 } else if (part == "logo") {

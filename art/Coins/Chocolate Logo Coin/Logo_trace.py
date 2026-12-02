@@ -8,7 +8,7 @@ The logo is three discs (the white parts of the artwork); they print in black on
   sharper emblem artwork (Emblem_source.png, black on white), scaled into the place it has in the
   full logo, and thickened so its strokes survive a 0.4 mm nozzle at plaque size.
 
-usage:  python Logo_trace.py Logo_source.png Emblem_source.png Logo.svg [--plaque-w 37]
+usage:  python Logo_trace.py Logo_source.png Emblem_source.png Logo.svg [--plaque-w 30]
 Needs Pillow, numpy and the potrace command.
 """
 import argparse, os, subprocess, tempfile
@@ -25,7 +25,7 @@ K = 4                                   # upsampling for a smooth trace
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('logo'); ap.add_argument('emblem'); ap.add_argument('out')
-    ap.add_argument('--plaque-w', type=float, default=37, help='printed logo width, mm')
+    ap.add_argument('--plaque-w', type=float, default=30, help='printed logo width, mm')
     ap.add_argument('--grow', type=float, default=0.1, help='emblem stroke growth per side, mm')
     a = ap.parse_args()
 
