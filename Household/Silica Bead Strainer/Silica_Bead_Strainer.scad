@@ -18,19 +18,19 @@ bead_min = 3.0;         // smallest bead to keep, mm
 hole_margin = 0.4;      // how much smaller than bead_min the openings are drawn, mm
 
 /* [Bowl] */
-inner_d = 100;          // inside diameter, mm
-height = 32;            // overall height, mm
+outer_d = 75;           // outside diameter of the bowl, mm
+height = 25;            // overall height, mm
 wall = 1.8;             // wall thickness, mm
 floor_t = 1.6;          // floor thickness, mm
 rib = 1.2;              // width of the bars between floor holes, mm
 slot_rib = 1.6;         // width of the bars between wall slots, mm
 solid_bottom = 3;       // solid band at the foot of the wall, mm
-solid_top = 6;          // solid band at the rim, mm
+solid_top = 5;          // solid band at the rim, mm
 
 /* [Handle] */
-handle_len = 80;        // how far the handle reaches out from the wall, mm
+handle_len = 60;        // how far the handle reaches out from the wall, mm
 handle_t = 4;           // handle thickness, mm
-handle_end_h = 16;      // handle height at its tip, mm
+handle_end_h = 14;      // handle height at its tip, mm
 hang_d = 7;             // hanging hole diameter, mm (0 for none)
 
 /* [Output] */
@@ -38,7 +38,7 @@ part = "strainer";      // [strainer, none]
 
 /* [Hidden] */
 hole_w = bead_min - hole_margin;            // every opening: across the flats / slot width
-R_in = inner_d / 2;
+R_in = outer_d / 2 - wall;
 R_out = R_in + wall;
 hex_pitch = hole_w + rib;                   // centre to centre along a row
 slot_pitch = hole_w + slot_rib;
@@ -99,7 +99,7 @@ module strainer() {
     }
 }
 
-echo(str("Silica bead strainer: ", inner_d, " mm inside, ", height, " mm tall (about ",
+echo(str("Silica bead strainer: ", outer_d, " mm across (", 2 * R_in, " inside), ", height, " mm tall (about ",
          round(PI * R_in * R_in * (height - floor_t) / 1000), " ml); openings ", hole_w,
          " mm across (keeps beads of ", bead_min, " mm and up); ", n_slots, " wall slots, ",
          slot_z1 - slot_z0, " mm tall; handle ", handle_len, " mm"));

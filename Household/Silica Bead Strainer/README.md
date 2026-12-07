@@ -18,11 +18,11 @@ to the margin.
 
 | | mm |
 |---|---|
-| Inside | 100 across, 30 deep (about 240 ml) |
-| Overall | 183 × 104 × 32, with the handle |
+| Bowl | 75 across outside (71.4 inside), 25 tall, 23.4 deep inside (about 94 ml) |
+| Overall | 134 × 75 × 25, with the handle |
 | Floor | 1.6 thick, a hexagon grid: 2.6 across the flats, 1.2 bars |
-| Wall | 1.8 thick; 77 vertical slots 2.6 wide, 21 tall, with 1.6 bars |
-| Handle | 80 long, 4 thick, 32 tall at the bowl tapering to 16, with a 7 mm hanging hole |
+| Wall | 1.8 thick; 56 vertical slots 2.6 wide, 15 tall, with 1.6 bars |
+| Handle | 60 long, 4 thick, 25 tall at the bowl tapering to 14, with a 7 mm hanging hole |
 
 ## Printing
 
@@ -33,7 +33,7 @@ to the margin.
   edges, one shell, 0.00 % of the surface past 60° above the first millimetre.
 - The handle is a fin standing on the bed: tall where it joins the bowl, so it stays stiff when
   you shake a full load.
-- About 10 g at typical infill (32 g solid). Not yet sliced with Bambu Studio: the build ran where
+- About 6 g at typical infill (18 g solid). Not yet sliced with Bambu Studio: the build ran where
   Bambu Studio is not installed, so check the slice preview before printing.
 
 ## Customizer
@@ -41,7 +41,7 @@ to the margin.
 | Variable | What it does |
 |---|---|
 | `bead_min`, `hole_margin` | Smallest bead to keep, and how much smaller the openings are drawn |
-| `inner_d`, `height`, `wall`, `floor_t` | The bowl |
+| `outer_d`, `height`, `wall`, `floor_t` | The bowl |
 | `rib`, `slot_rib` | Bar widths between the floor holes and the wall slots |
 | `solid_bottom`, `solid_top` | Solid bands at the foot of the wall and at the rim |
 | `handle_len`, `handle_t`, `handle_end_h`, `hang_d` | The handle |
