@@ -33,10 +33,17 @@ handle_t = 4;           // handle thickness, mm
 handle_end_h = 14;      // handle height at its tip, mm
 hang_d = 7;             // hanging hole diameter, mm (0 for none)
 
+/* [Label] */
+label = "";             // text engraved on both sides of the handle ("" = the bead size, e.g. "3.5 mm")
+label_size = 6;         // text height, mm
+label_depth = 0.6;      // engraving depth, mm
+label_font = "Liberation Sans:style=Bold";
+
 /* [Output] */
 part = "strainer";      // [strainer, none]
 
 /* [Hidden] */
+label_text = label != "" ? label : str(bead_min, " mm");
 hole_w = bead_min - hole_margin;            // every opening: across the flats / slot width
 R_in = outer_d / 2 - wall;
 R_out = R_in + wall;
@@ -91,17 +98,33 @@ module handle() {
         }
 }
 
+// the label, engraved into both faces of the fin, reading normally from either side
+module label_cuts() {
+    L = handle_len;
+    x = (L - handle_end_h) / 2 + 3;                 // along the handle, clear of the hanging hole
+    y = min(height, handle_end_h) / 2 + 1;
+    module txt() { translate([x, y]) text(label_text, size = label_size, font = label_font, halign = "center", valign = "center"); }
+    rotate(180) translate([R_in + wall / 2, 0, 0]) {
+        translate([0, -handle_t / 2 + label_depth, 0]) rotate([90, 0, 0]) linear_extrude(label_depth + 0.01) txt();
+        translate([x, 0, 0]) mirror([1, 0, 0]) translate([-x, 0, 0])      // the far face: flipped so it reads normally
+            translate([0, handle_t / 2 - label_depth, 0]) rotate([-90, 0, 0]) mirror([0, 1]) linear_extrude(label_depth + 0.01) txt();
+    }
+}
 module strainer() {
     union() {
         floor_plate();
         difference() { wall_tube(); wall_slots(); }
-        difference() { handle(); translate([0, 0, -1]) cylinder(r = R_in, h = height + 2); }
+        difference() {
+            handle();
+            translate([0, 0, -1]) cylinder(r = R_in, h = height + 2);
+            if (label_text != "" && label_depth > 0) label_cuts();
+        }
     }
 }
 
 echo(str("Silica bead strainer: ", outer_d, " mm across (", 2 * R_in, " inside), ", height, " mm tall (about ",
          round(PI * R_in * R_in * (height - floor_t) / 1000), " ml); openings ", hole_w,
          " mm across (keeps beads of ", bead_min, " mm and up); ", n_slots, " wall slots, ",
-         slot_z1 - slot_z0, " mm tall; handle ", handle_len, " mm"));
+         slot_z1 - slot_z0, " mm tall; handle ", handle_len, " mm, labelled \"", label_text, "\""));
 
 if (part == "strainer") color("#0086D6") strainer();
