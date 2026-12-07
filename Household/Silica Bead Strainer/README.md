@@ -9,6 +9,19 @@ broken fragments fall through, and every bead of **3 mm or more** stays in.
 
 The images are renders, not photos.
 
+## Two sizes
+
+| Package | Keeps beads of | Openings | Handle label |
+|---|---|---|---|
+| `Silica_Bead_Strainer.3mf` | 3 mm and up | 2.6 mm | "3 mm" |
+| `Silica_Bead_Strainer_3.5mm.3mf` | 3.5 mm and up | 3.1 mm (50 wall slots) | "3.5 mm" |
+
+Both come from the same source; the variant only sets `bead_min = 3.5`. The bead size is engraved
+0.6 mm deep on both faces of the handle and reads normally from either side, so the two strainers
+can't be mixed up.
+
+<img src="Silica_Bead_Strainer_3.5mm_Label.png" width="480" alt="The 3.5 mm variant's handle with its engraved label">
+
 ## How it keeps the beads
 
 A sphere only passes a hexagon if it is smaller than the distance across the flats, and only passes
@@ -30,7 +43,7 @@ to the margin.
   colour: Cyan `#0086D6` (any colour works).
 - The floor holes are vertical through a flat plate. The wall slots end in 45° points and the
   hanging hole has a 45° roof, so nothing needs bridging. Mesh check: 0 open / non-manifold
-  edges, one shell, 0.00 % of the surface past 60° above the first millimetre.
+  edges, one shell, under 0.2 % of the surface past 60° (the tops of the engraved letters).
 - The handle is a fin standing on the bed: tall where it joins the bowl, so it stays stiff when
   you shake a full load.
 - About 6 g at typical infill (18 g solid). Not yet sliced with Bambu Studio: the build ran where
@@ -45,6 +58,7 @@ to the margin.
 | `rib`, `slot_rib` | Bar widths between the floor holes and the wall slots |
 | `solid_bottom`, `solid_top` | Solid bands at the foot of the wall and at the rim |
 | `handle_len`, `handle_t`, `handle_end_h`, `hang_d` | The handle |
+| `label`, `label_size`, `label_depth` | Text engraved on the handle (empty: the bead size, e.g. "3.5 mm") |
 
 If your beads are a different size, set `bead_min` to the smallest you want to keep. If a test
 print lets small beads through, raise `hole_margin`; if fragments stick, lower it a little. Any
@@ -53,4 +67,7 @@ change needs the package rebuilt:
 ```bash
 python tools/build_design.py "Household/Silica Bead Strainer/Silica_Bead_Strainer.scad" \
     --name "Silica Bead Strainer" --out "Household/Silica Bead Strainer" --part strainer=#0086D6
+python tools/build_design.py "Household/Silica Bead Strainer/Silica_Bead_Strainer.scad" \
+    --name "Silica Bead Strainer 3.5mm" --out "Household/Silica Bead Strainer" \
+    --define bead_min=3.5 --part strainer=#0086D6
 ```
