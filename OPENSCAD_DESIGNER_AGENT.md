@@ -626,8 +626,12 @@ pessimistic, which is the safe side.
 ```bash
 python tools/build_design.py <design>.scad --name "Design Name With Spaces" \
     --part bark=#6F5034 --part leaves=#3F8E43 \
-    --check-args "--bore-r 41 --floor-h 9" [--out DIR] [--keep-exports]
+    --check-args "--bore-r 41 --floor-h 9" [--out DIR] [--keep-exports] [--exact-colors]
 ```
+
+`--exact-colors` keeps each `--part` colour as given (a PLA Metal or Silk colour, e.g. Iridium Gold
+Metallic `#B39B84` on the Chocolate Logo Coin) instead of snapping it to PLA Basic. The filament
+preset stays PLA Basic, so say in the hand-off which filament to set in Bambu Studio.
 
 It creates:
 

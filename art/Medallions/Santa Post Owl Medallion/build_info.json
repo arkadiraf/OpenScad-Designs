@@ -1,0 +1,64 @@
+{
+  "name": "Santa Post Owl Medallion",
+  "size": [
+    65.8,
+    75.0
+  ],
+  "thickness": 3.0,
+  "core": 1.8,
+  "colours": [
+    [
+      "Black",
+      "#000000"
+    ],
+    [
+      "Sunflower Yellow",
+      "#FEC600"
+    ],
+    [
+      "Cocoa Brown",
+      "#6F5034"
+    ],
+    [
+      "Beige",
+      "#F7E6DE"
+    ],
+    [
+      "Cyan",
+      "#0086D6"
+    ],
+    [
+      "Red",
+      "#C12E1F"
+    ],
+    [
+      "Pumpkin Orange",
+      "#FF9016"
+    ],
+    [
+      "Jade White",
+      "#FFFFFF"
+    ]
+  ],
+  "holes": [
+    [
+      2.8,
+      2.8
+    ],
+    [
+      24.2,
+      52.7
+    ],
+    [
+      22.9,
+      29.3
+    ],
+    [
+      20.1,
+      27.4
+    ]
+  ],
+  "printer": "H2C",
+  "print_time": "1h 1m 58s",
+  "filament_g": 11.0
+}

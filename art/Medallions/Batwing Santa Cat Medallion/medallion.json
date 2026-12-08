@@ -1,0 +1,24 @@
+{
+  "source": "Batwing_Santa_Cat_Medallion_source.png",
+  "size": 75,
+  "palette": [
+    ["Black", [2, 1, 1], "#000000"],
+    ["Black", [66, 48, 39], "#000000"],
+    ["Black", [123, 101, 79], "#000000"],
+    ["Black", [150, 158, 137], "#000000"],
+    ["Black", [76, 18, 0], "#000000"],
+    ["Beige", [243, 236, 212], "#F7E6DE"],
+    ["Beige", [196, 202, 182], "#F7E6DE"],
+    ["Pumpkin Orange", [245, 147, 47], "#FF9016"],
+    ["Pumpkin Orange", [220, 152, 90], "#FF9016"],
+    ["Orange", [201, 91, 9], "#FF6A13"],
+    ["Orange", [234, 84, 39], "#FF6A13"],
+    ["Cobalt Blue", [48, 71, 129], "#0056B8"],
+    ["Sunflower Yellow", [244, 215, 31], "#FEC600"],
+    ["Sunflower Yellow", [248, 231, 128], "#FEC600"],
+    ["Bambu Green", [36, 150, 19], "#00AE42"],
+    ["Red", [213, 35, 38], "#C12E1F"],
+    ["Jade White", [253, 253, 253], "#FFFFFF"]
+  ],
+  "holes": [[382, 150]]
+}
