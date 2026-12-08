@@ -1,0 +1,56 @@
+{
+  "name": "Happy Candle Dreidel Medallion",
+  "size": [
+    53.4,
+    75.0
+  ],
+  "thickness": 3.0,
+  "core": 1.8,
+  "colours": [
+    [
+      "Black",
+      "#000000"
+    ],
+    [
+      "Jade White",
+      "#FFFFFF"
+    ],
+    [
+      "Light Gray",
+      "#D1D3D5"
+    ],
+    [
+      "Red",
+      "#C12E1F"
+    ],
+    [
+      "Bambu Green",
+      "#00AE42"
+    ],
+    [
+      "Cyan",
+      "#0086D6"
+    ],
+    [
+      "Cobalt Blue",
+      "#0056B8"
+    ],
+    [
+      "Sunflower Yellow",
+      "#FEC600"
+    ],
+    [
+      "Orange",
+      "#FF6A13"
+    ]
+  ],
+  "holes": [
+    [
+      3.1,
+      3.2
+    ]
+  ],
+  "printer": "H2C",
+  "print_time": "57m 7s",
+  "filament_g": 11.0
+}
